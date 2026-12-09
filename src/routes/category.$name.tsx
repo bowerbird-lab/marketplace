@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 import { getAllPlugins, usePluginsCatalog, PLUGIN_CATEGORIES_CONFIG, type MarketplacePlugin } from "../data/plugins";
-import { SubpageHeader } from "../components/subpage-header";
 import { ArcadeMenuGrid } from "../components/arcade-menu-grid";
 import { BottomRightCategoryDock } from "../components/bottom-right-category-dock";
 import { DesktopContext } from "../lib/desktop-context";
@@ -55,18 +54,38 @@ export function CategoryPage() {
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 lg:p-10 w-full space-y-8 sm:space-y-10 max-w-[1440px] mx-auto bg-background text-foreground transition-colors duration-200">
-      <SubpageHeader
-        title={categoryTitle}
-        subtitle={`共收录 ${plugins.length} 款官方与社区高质量扩展`}
-        badge="CATEGORY STAGE"
-        mascotSrc="/mascot/mascot-rocket.png"
-      />
+    <div className="p-4 sm:p-6 md:p-8 w-full space-y-8 max-w-[1440px] mx-auto bg-background text-foreground transition-colors duration-200">
+      <div className="relative rounded-[32px] overflow-hidden story-card p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+        <img
+          src="/art/lobby-bg.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-35"
+        />
+        <div className="relative z-10 flex items-center gap-4 min-w-0">
+          <img
+            src="/art/bird-fly.webp"
+            alt="Bowerbird Mascot"
+            className="w-16 h-16 object-contain shrink-0 animate-mascot-float drop-shadow-md"
+          />
+          <div className="min-w-0">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-primary/15 text-primary text-[10px] font-black uppercase tracking-wider mb-1">
+              CATEGORY WORLD
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-black text-foreground tracking-tight truncate">
+              {categoryTitle}
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+              共收录 {plugins.length} 款官方与社区高质量扩展
+            </p>
+          </div>
+        </div>
+      </div>
 
       {plugins.length === 0 ? (
-        <div className="text-center py-20 bg-card rounded-[34px] comic-card space-y-4">
+        <div className="text-center py-20 bg-card rounded-[34px] story-card space-y-4">
           <img
-            src="/mascot/mascot-peek.png"
+            src="/art/bird-magic.webp"
             alt="Bowerbird Mascot"
             className="w-24 h-24 mx-auto object-contain animate-mascot-wiggle drop-shadow-md"
           />

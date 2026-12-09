@@ -4,13 +4,14 @@ import {
   createRootRoute,
   HeadContent,
   Scripts,
+  useLocation,
 } from "@tanstack/react-router";
 import * as React from "react";
 import appCss from "../styles/app.css?url";
 import { I18nContext, LOCALE_STORAGE_KEY, MESSAGES, type Locale } from "../lib/i18n";
 import { DesktopProvider } from "../lib/desktop-context";
 import { ThemeProvider } from "../components/theme-provider";
-import { Footer } from "../components/footer";
+import { GameHud } from "../components/game-hud";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -25,7 +26,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/logo.jpeg" },
+      { rel: "icon", href: "/logo-illustrated.webp" },
     ],
   }),
   component: RootComponent,
@@ -33,6 +34,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const [locale, setLocaleState] = React.useState<Locale>("zh");
+  const location = useLocation();
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {
@@ -71,10 +73,12 @@ function RootComponent() {
           <I18nContext.Provider value={{ locale, setLocale, t }}>
             <DesktopProvider>
               <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
-                <main className="flex-1 min-w-0 bg-background">
-                  <Outlet />
+                <GameHud />
+                <main className="flex-1 min-w-0 flex flex-col">
+                  <div key={location.pathname} className="animate-game-page flex-1 flex flex-col">
+                    <Outlet />
+                  </div>
                 </main>
-                <Footer />
               </div>
               <ScrollRestoration />
               <Scripts />

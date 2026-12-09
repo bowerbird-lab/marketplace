@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as CategoryNameRouteImport } from './routes/category.$name'
@@ -18,6 +19,11 @@ import { Route as PluginsPluginIdRouteImport } from './routes/plugins.$pluginId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsRoute = DocsRouteImport.update({
@@ -43,6 +49,7 @@ const PluginsPluginIdRoute = PluginsPluginIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/docs': typeof DocsRoute
   '/search': typeof SearchRoute
   '/category/$name': typeof CategoryNameRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/docs': typeof DocsRoute
   '/search': typeof SearchRoute
   '/category/$name': typeof CategoryNameRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/docs': typeof DocsRoute
   '/search': typeof SearchRoute
   '/category/$name': typeof CategoryNameRoute
@@ -66,12 +75,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/docs' | '/search' | '/category/$name' | '/plugins/$pluginId'
+    | '/'
+    | '/about'
+    | '/docs'
+    | '/search'
+    | '/category/$name'
+    | '/plugins/$pluginId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/docs' | '/search' | '/category/$name' | '/plugins/$pluginId'
+  to:
+    | '/'
+    | '/about'
+    | '/docs'
+    | '/search'
+    | '/category/$name'
+    | '/plugins/$pluginId'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/docs'
     | '/search'
     | '/category/$name'
@@ -80,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   DocsRoute: typeof DocsRoute
   SearchRoute: typeof SearchRoute
   CategoryNameRoute: typeof CategoryNameRoute
@@ -93,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs': {
@@ -128,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   DocsRoute: DocsRoute,
   SearchRoute: SearchRoute,
   CategoryNameRoute: CategoryNameRoute,

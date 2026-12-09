@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from "reicon-react";
 import { I18nContext } from "../lib/i18n";
-import { SubpageHeader } from "../components/subpage-header";
 import { BottomRightCategoryDock } from "../components/bottom-right-category-dock";
 
 export const Route = createFileRoute("/docs")({
@@ -24,13 +23,7 @@ function SdkDocsPage() {
   const { t } = React.useContext(I18nContext);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 w-full space-y-10">
-      <SubpageHeader
-        title="Bowerbird Plugin SDK"
-        subtitle="Developer Guide · Build native previews, metadata inspectors & resolvers"
-        badge="SDK DOCS"
-        mascotSrc="/mascot/mascot-sparkle.png"
-      />
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 w-full space-y-10">
       {/* Header */}
       <div className="space-y-3 border-b border-border/80 pb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">

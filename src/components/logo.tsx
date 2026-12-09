@@ -28,21 +28,20 @@ export function AppIconMark({
 
   return (
     <div
-      className={`relative flex items-center justify-center shrink-0 select-none overflow-hidden bg-gradient-to-br from-primary to-primary/80 text-primary-foreground border border-white/15 shadow-xs transition-transform duration-200 group-hover:scale-105 ${sizeClasses} ${className}`}
+      className={`relative flex items-center justify-center shrink-0 select-none overflow-hidden bg-surface/80 text-primary-foreground shadow-sm transition-transform duration-200 group-hover:scale-105 ${sizeClasses} ${className}`}
     >
       <img
-        src="/logo.jpeg"
+        src="/logo-illustrated.webp"
         alt="Bowerbird Logo"
         width={128}
         height={128}
-        className="w-full h-full object-cover select-none pointer-events-none"
+        className="w-full h-full object-contain select-none pointer-events-none"
         loading="eager"
         onError={(e) => {
-          // Fallback to stylized SVG icon if image not present
           (e.currentTarget as HTMLElement).style.display = "none";
         }}
       />
-      <Sparkles className="w-4 h-4 text-white absolute inset-0 m-auto pointer-events-none opacity-0 only:opacity-100" />
+      <Sparkles className="w-4 h-4 text-primary absolute inset-0 m-auto pointer-events-none opacity-0 only:opacity-100" />
     </div>
   );
 }

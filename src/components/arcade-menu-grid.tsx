@@ -13,23 +13,13 @@ interface Props {
   onInstall?: (plugin: MarketplacePlugin, e: React.MouseEvent) => void;
 }
 
-const TILE_TINTS = [
-  "from-emerald-400/75 to-emerald-800/90",
-  "from-lime-400/75 to-green-800/90",
-  "from-teal-400/75 to-emerald-900/90",
-  "from-green-400/75 to-teal-900/90",
-  "from-emerald-500/75 to-green-950/90",
-  "from-lime-500/75 to-emerald-900/90",
-];
-
 /**
- * Multi-item skewed arcade menu grid inspired by Image 2,
- * featuring dynamic hover/focus activation, corner star pops,
- * and a live bottom info/action bar.
+ * Painterly storybook-game plugin grid with soft rounded cards,
+ * 16:9 WebP covers, twinkling active stars, and a live bottom info bar.
  */
 export function ArcadeMenuGrid({
   plugins,
-  title = "PLUGIN MENU",
+  title = "PLUGIN WORLD",
   subtitle,
   onInstall,
 }: Props) {
@@ -47,28 +37,27 @@ export function ArcadeMenuGrid({
   const ActiveIcon = getPluginIcon(activePlugin.iconName);
 
   return (
-    <section className="relative rounded-[34px] comic-card bg-gradient-to-br from-emerald-400 via-green-500 to-emerald-600 dark:from-emerald-950 dark:via-emerald-900 dark:to-green-950 p-4 sm:p-6 md:p-8 overflow-visible">
-      {/* Top Tilted Arcade Menu Header */}
+    <section className="relative rounded-[36px] bg-card/75 backdrop-blur-md border border-border/70 p-5 sm:p-7 md:p-8 shadow-[0_20px_50px_-20px_rgba(22,163,74,0.18)]">
+      {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div className="inline-flex items-center gap-2.5 bg-emerald-950 text-lime-300 px-4 py-1.5 rounded-2xl -rotate-1 shadow-md border-2 border-lime-300/60">
-          <span className="w-2.5 h-2.5 rounded-full bg-lime-300 animate-pulse" />
-          <span className="text-sm sm:text-base font-black tracking-wider uppercase">
+        <div className="inline-flex items-center gap-2.5 bg-primary/12 text-primary px-4 py-1.5 rounded-full border border-primary/25">
+          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+          <span className="text-xs sm:text-sm font-black tracking-wide uppercase">
             {title}
           </span>
         </div>
         {subtitle && (
-          <span className="text-xs font-extrabold text-emerald-950 dark:text-lime-200 bg-lime-200/90 dark:bg-emerald-950/80 px-3.5 py-1 rounded-full border border-emerald-950/20 dark:border-lime-300/30">
+          <span className="text-xs font-bold text-muted-foreground bg-surface px-3.5 py-1.5 rounded-full border border-border/60">
             {subtitle}
           </span>
         )}
       </div>
 
-      {/* Multi-Item 3-Column Skewed Arcade Grid */}
+      {/* 3-Column Storybook Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-        {plugins.map((plugin, idx) => {
+        {plugins.map((plugin) => {
           const Icon = getPluginIcon(plugin.iconName);
           const isActive = plugin.id === activePlugin.id;
-          const tint = TILE_TINTS[idx % TILE_TINTS.length];
 
           return (
             <div
@@ -77,56 +66,43 @@ export function ArcadeMenuGrid({
               onFocus={() => setActiveId(plugin.id)}
               className="relative group"
             >
-              {/* Active Corner Star Stickers (Image 2 homage) */}
               {isActive && (
-                <>
-                  <div className="absolute -top-3 -right-2 z-30 pointer-events-none animate-star-twinkle drop-shadow-md">
-                    <Star weight="Filled" className="w-7 h-7 text-amber-300" />
-                  </div>
-                  <div className="absolute -bottom-2.5 -left-2 z-30 pointer-events-none animate-star-twinkle drop-shadow-md">
-                    <Star weight="Filled" className="w-6 h-6 text-lime-300" />
-                  </div>
-                </>
+                <div className="absolute -top-2.5 -right-2 z-30 pointer-events-none animate-star-twinkle drop-shadow-sm">
+                  <Star weight="Filled" className="w-6 h-6 text-amber-400" />
+                </div>
               )}
 
               <Link
                 to="/plugins/$pluginId"
                 params={{ pluginId: plugin.id }}
-                className={`block rounded-[24px] -skew-x-2 comic-card overflow-hidden cursor-pointer bg-emerald-950 ${
-                  isActive
-                    ? "comic-card-active ring-4 ring-lime-300"
-                    : "opacity-90 hover:opacity-100"
+                className={`block rounded-[28px] story-card overflow-hidden cursor-pointer bg-card ${
+                  isActive ? "story-card-active ring-2 ring-primary/60" : ""
                 }`}
               >
-                {/* Upper Visual Area */}
-                <div className="relative h-32 sm:h-36 overflow-hidden">
+                {/* 16:9 Cover Artwork */}
+                <div className="relative aspect-[16/9] overflow-hidden bg-surface">
                   {plugin.coverUrl ? (
                     <img
                       src={plugin.coverUrl}
                       alt={plugin.name}
-                      className={`w-full h-full object-cover skew-x-2 scale-105 transition-all duration-300 ${
-                        isActive ? "saturate-125 scale-110" : "saturate-75 group-hover:saturate-110"
+                      className={`w-full h-full object-cover transition-transform duration-500 ${
+                        isActive ? "scale-105" : "group-hover:scale-105"
                       }`}
                       loading="lazy"
                     />
                   ) : (
-                    <div className={`w-full h-full bg-gradient-to-br ${tint} bg-halftone-green`} />
+                    <div className="w-full h-full bg-gradient-to-br from-emerald-400/25 via-lime-300/20 to-teal-500/25 bg-halftone-green" />
                   )}
 
-                  {/* Green Tint Overlay */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/20 to-transparent transition-opacity ${
-                      isActive ? "opacity-70" : "opacity-85"
-                    }`}
-                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
 
-                  {/* Top-Left Icon Badge & Top-Right Builtin/Version */}
-                  <div className="absolute top-3 left-3.5 right-3.5 flex items-center justify-between gap-2 skew-x-2">
+                  {/* Floating Icon + Version */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                     <div
-                      className={`w-10 h-10 rounded-2xl flex items-center justify-center border-2 shadow-sm transition-transform duration-300 ${
+                      className={`w-10 h-10 rounded-2xl flex items-center justify-center backdrop-blur-md border transition-transform duration-300 ${
                         isActive
-                          ? "bg-lime-300 text-emerald-950 border-emerald-950 scale-110 -rotate-6"
-                          : "bg-emerald-950/80 text-lime-300 border-lime-300/40"
+                          ? "bg-primary text-primary-foreground border-white/40 scale-105"
+                          : "bg-black/40 text-white border-white/20"
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -134,25 +110,24 @@ export function ArcadeMenuGrid({
 
                     <div className="flex items-center gap-1.5">
                       <BuiltinBadge plugin={plugin} />
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-950/80 text-lime-200 border border-lime-300/30">
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-black/45 text-white backdrop-blur-xs">
                         v{plugin.version}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom Arcade Stripe + Title Bar */}
-                <div className="bg-emerald-950 border-t-2 border-emerald-800 px-4 py-2.5 arcade-stripe-bar flex items-center justify-between gap-2">
-                  <div className="skew-x-2 min-w-0 flex-1">
-                    <h3
-                      className={`font-extrabold text-sm sm:text-[15px] truncate transition-colors ${
-                        isActive ? "text-lime-300" : "text-white"
-                      }`}
-                    >
+                {/* Card Body */}
+                <div className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-extrabold text-sm sm:text-[15px] text-foreground truncate group-hover:text-primary transition-colors">
                       {plugin.name}
                     </h3>
+                    <p className="text-xs text-muted-foreground truncate mt-0.5">
+                      {plugin.tagline || plugin.description}
+                    </p>
                   </div>
-                  <div className="skew-x-2 shrink-0">
+                  <div className="shrink-0">
                     <PluginActionButton plugin={plugin} onInstall={onInstall} />
                   </div>
                 </div>
@@ -162,10 +137,10 @@ export function ArcadeMenuGrid({
         })}
       </div>
 
-      {/* Bottom Interactive Comic Info Bar (Image 2 homage) */}
-      <div className="mt-7 rounded-[24px] comic-card bg-card px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-4">
+      {/* Bottom Interactive Storybook Info Bar */}
+      <div className="mt-7 rounded-[26px] story-card bg-surface/90 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <div className="w-11 h-11 rounded-2xl bg-primary/15 text-primary border-2 border-primary/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
             <ActiveIcon className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -176,7 +151,7 @@ export function ArcadeMenuGrid({
               {activePlugin.extensions.slice(0, 4).map((ext) => (
                 <span
                   key={ext}
-                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-surface text-primary border border-border"
+                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-card text-primary border border-border"
                 >
                   .{ext}
                 </span>
@@ -188,20 +163,14 @@ export function ArcadeMenuGrid({
           </div>
         </div>
 
-        {/* Arcade Prompt Action Buttons */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Link
-            to="/plugins/$pluginId"
-            params={{ pluginId: activePlugin.id }}
-            className="arcade-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-950 dark:bg-lime-300 text-lime-300 dark:text-emerald-950 text-xs font-extrabold cursor-pointer"
-          >
-            <span className="w-4 h-4 rounded-full bg-lime-300 text-emerald-950 dark:bg-emerald-950 dark:text-lime-300 text-[10px] font-black flex items-center justify-center">
-              A
-            </span>
-            <span>查看详情</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+        <Link
+          to="/plugins/$pluginId"
+          params={{ pluginId: activePlugin.id }}
+          className="arcade-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-extrabold cursor-pointer shrink-0"
+        >
+          <span>查看详情</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
     </section>
   );

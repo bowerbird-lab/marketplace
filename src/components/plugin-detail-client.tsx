@@ -85,7 +85,7 @@ export function PluginDetailClient({ plugin, otherPlugins = [] }: Props) {
 
         {/* Cover Banner (16:9 WebP) */}
         {plugin.coverUrl && (
-          <div className="rounded-[32px] overflow-hidden comic-card aspect-[16/9] max-h-[380px] w-full bg-surface relative">
+          <div className="rounded-[32px] overflow-hidden story-card aspect-[16/9] max-h-[380px] w-full bg-surface relative">
             <img
               src={plugin.coverUrl}
               alt={`${plugin.name} cover`}

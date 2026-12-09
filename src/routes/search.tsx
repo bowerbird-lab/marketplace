@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import * as React from "react";
 import { Search as SearchIcon, X, Book2 as BookOpen } from "reicon-react";
 import { searchPlugins, usePluginsCatalog } from "../data/plugins";
-import { SubpageHeader } from "../components/subpage-header";
 import { ArcadeMenuGrid } from "../components/arcade-menu-grid";
 import { BottomRightCategoryDock } from "../components/bottom-right-category-dock";
 import { useI18n } from "../lib/i18n";
@@ -47,12 +46,14 @@ export function SearchPage() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 w-full space-y-6 sm:space-y-8 bg-background text-foreground transition-colors duration-200 max-w-[1440px] mx-auto">
-      <SubpageHeader
-        title={query ? t("searchPage.resultsFor", { query }) : t("all")}
-        subtitle={t("searchPage.foundCount", { count: plugins.length })}
-        badge="SEARCH"
-        mascotSrc="/mascot/mascot-sparkle.png"
-      />
+      <div className="space-y-1">
+        <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+          {query ? t("searchPage.resultsFor", { query }) : t("all")}
+        </h1>
+        <p className="text-xs text-muted-foreground font-medium">
+          {t("searchPage.foundCount", { count: plugins.length })}
+        </p>
+      </div>
 
       {/* Search Input Bar */}
       <form onSubmit={handleSearch} className="relative max-w-xl">
@@ -62,7 +63,7 @@ export function SearchPage() {
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           placeholder={t("searchPlaceholder")}
-          className="w-full pl-11 pr-11 py-3 bg-card comic-card rounded-full text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+          className="w-full pl-11 pr-11 py-3 bg-card story-card rounded-full text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
         />
         {inputVal && (
           <button
@@ -78,7 +79,7 @@ export function SearchPage() {
         )}
       </form>
 
-      {/* Arcade Results Grid */}
+      {/* Results Grid */}
       {plugins.length > 0 ? (
         <ArcadeMenuGrid
           plugins={plugins}
@@ -86,9 +87,9 @@ export function SearchPage() {
           subtitle={t("searchPage.foundCount", { count: plugins.length })}
         />
       ) : (
-        <div className="text-center py-20 space-y-4 bg-card rounded-[34px] comic-card">
+        <div className="text-center py-20 space-y-4 bg-card rounded-[34px] story-card">
           <img
-            src="/mascot/mascot-peek.png"
+            src="/art/leaf-mushroom.webp"
             alt="Bowerbird Mascot"
             className="w-24 h-24 mx-auto object-contain animate-mascot-wiggle drop-shadow-md"
           />
