@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from "reicon-react";
 import { I18nContext } from "../lib/i18n";
-import { BottomRightCategoryDock } from "../components/bottom-right-category-dock";
 
 export const Route = createFileRoute("/docs")({
   component: SdkDocsPage,
@@ -23,7 +22,7 @@ function SdkDocsPage() {
   const { t } = React.useContext(I18nContext);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 w-full space-y-10">
+    <div className="w-full px-6 sm:px-12 lg:px-16 py-6 sm:py-10 space-y-10">
       {/* Header */}
       <div className="space-y-3 border-b border-border/80 pb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
@@ -320,7 +319,6 @@ export default defineConfig({
           bowerbird://plugin/install?manifest=https://your-domain.com/manifest.json&id=your.plugin.id&version=1.0.0
         </div>
       </section>
-      <BottomRightCategoryDock />
     </div>
   );
 }

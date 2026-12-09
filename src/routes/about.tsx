@@ -35,9 +35,9 @@ const COMPANIONS = [
 
 function AboutPage() {
   return (
-    <div className="w-full min-h-[calc(100vh-4.5rem)] px-3 sm:px-6 pb-12 space-y-8 max-w-[1440px] mx-auto">
-      {/* Storybook Hero Banner */}
-      <section className="relative rounded-[36px] overflow-hidden story-card min-h-[340px] flex items-center p-6 sm:p-10">
+    <div className="w-full min-h-[calc(100vh-4rem)] flex flex-col">
+      {/* Full-bleed Storybook Hero Banner */}
+      <section className="relative w-full overflow-hidden min-h-[360px] flex items-center px-6 sm:px-12 lg:px-16 py-12">
         <img
           src="/art/lobby-bg.webp"
           alt=""
@@ -90,8 +90,8 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Mascot Companions Showcase */}
-      <section className="space-y-5">
+      {/* Mascot Companions Showcase (open full-bleed band, no card boxes) */}
+      <section className="w-full px-6 sm:px-12 lg:px-16 py-10 space-y-6 bg-emerald-50/40 dark:bg-emerald-950/20">
         <div className="flex items-center justify-between">
           <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
             认识森林里的伙伴们
@@ -101,31 +101,31 @@ function AboutPage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {COMPANIONS.map((c) => (
             <div
               key={c.name}
-              className="story-card rounded-[30px] bg-card p-6 flex flex-col items-center text-center space-y-3"
+              className="flex flex-col items-center text-center space-y-3 py-4"
             >
-              <div className="w-32 h-32 rounded-full bg-surface/90 flex items-center justify-center p-2">
+              <div className="w-36 h-36 rounded-full bg-emerald-500/10 flex items-center justify-center p-2">
                 <img
                   src={c.art}
                   alt={c.name}
-                  className="w-28 h-28 object-contain animate-mascot-float drop-shadow-md"
+                  className="w-30 h-30 object-contain animate-mascot-float drop-shadow-md"
                 />
               </div>
               <span className="text-[11px] font-extrabold text-primary bg-primary/10 px-3 py-0.5 rounded-full">
                 {c.role}
               </span>
               <h3 className="text-lg font-black text-foreground">{c.name}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">{c.desc}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-xs">{c.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Open Source Links */}
-      <section className="story-card rounded-[32px] bg-card p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+      {/* Open Source Links (full-bleed bottom band) */}
+      <section className="w-full px-6 sm:px-12 lg:px-16 py-8 flex flex-wrap items-center justify-between gap-4 border-t border-border/50">
         <div className="space-y-1">
           <h3 className="text-lg font-black text-foreground">开源生态仓库</h3>
           <p className="text-xs sm:text-sm text-muted-foreground">

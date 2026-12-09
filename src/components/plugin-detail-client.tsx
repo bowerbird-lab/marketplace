@@ -21,7 +21,6 @@ import { getPluginIcon } from "./plugin-icon";
 import { BuiltinBadge } from "./builtin-badge";
 import { DesktopContext } from "../lib/desktop-context";
 import { useI18n } from "../lib/i18n";
-import { BottomRightCategoryDock } from "./bottom-right-category-dock";
 
 interface Props {
   plugin: MarketplacePlugin;
@@ -71,21 +70,22 @@ export function PluginDetailClient({ plugin, otherPlugins = [] }: Props) {
 
   return (
     <div className="w-full min-h-screen bg-background text-foreground transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-12">
+      <div className="w-full px-6 sm:px-12 lg:px-16 py-6 sm:py-10 space-y-8 sm:space-y-12">
         {/* Back Link */}
         <div>
           <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            to="/category/$name"
+            params={{ name: "all" }}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-muted-foreground hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>返回插件中心</span>
+            <span>返回小卖铺</span>
           </Link>
         </div>
 
-        {/* Cover Banner (16:9 WebP) */}
+        {/* Full-bleed Cover Banner (16:9 WebP) */}
         {plugin.coverUrl && (
-          <div className="rounded-[32px] overflow-hidden story-card aspect-[16/9] max-h-[380px] w-full bg-surface relative">
+          <div className="rounded-3xl overflow-hidden aspect-[16/9] max-h-[380px] w-full bg-surface relative shadow-lg">
             <img
               src={plugin.coverUrl}
               alt={`${plugin.name} cover`}
@@ -357,7 +357,6 @@ export function PluginDetailClient({ plugin, otherPlugins = [] }: Props) {
           </section>
         )}
       </div>
-      <BottomRightCategoryDock activeCategory={plugin.category} />
     </div>
   );
 }
