@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
-import { ChevronRight, Book2 } from "reicon-react";
+import { Book2 } from "reicon-react";
 import { getAllPlugins, usePluginsCatalog, PLUGIN_CATEGORIES_CONFIG, type MarketplacePlugin } from "../data/plugins";
-import { PluginGridCard } from "../components/plugin-grid-card";
+import { ArcadeMenuGrid } from "../components/arcade-menu-grid";
 import { DesktopContext } from "../lib/desktop-context";
 import { useI18n } from "../lib/i18n";
 
@@ -41,16 +41,6 @@ export function CategoryPage() {
   const plugins = React.useMemo(() => {
     return getAllPlugins({ category: categoryParam, catalog });
   }, [categoryParam, catalog]);
-
-  const featuredSlice = plugins.slice(0, 8);
-  const topRankSlice =
-    plugins.length >= 10
-      ? plugins.slice(0, 5)
-      : plugins;
-  const editorsChoiceSlice =
-    plugins.length > 5
-      ? plugins.slice(5, 10)
-      : plugins;
 
   const handleInstall = (plugin: MarketplacePlugin, e: React.MouseEvent) => {
     e.preventDefault();
@@ -107,69 +97,12 @@ export function CategoryPage() {
           </p>
         </div>
       ) : (
-        <div className="space-y-10 sm:space-y-12">
-          {/* Section 1: 精选 {categoryTitle} 插件 */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-1">
-              <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
-                {t("category.featured", { category: categoryTitle })}
-              </h2>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-              {featuredSlice.map((plugin: MarketplacePlugin, index: number) => (
-                <PluginGridCard
-                  key={plugin.id}
-                  plugin={plugin}
-                  highlight={index === 0}
-                  onInstall={handleInstall}
-                />
-              ))}
-            </div>
-          </section>
-
-          {/* Section 2: 热门排行 */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-1">
-              <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
-                {t("category.topCharts")}
-              </h2>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-              {topRankSlice.map((plugin: MarketplacePlugin, index: number) => (
-                <PluginGridCard
-                  key={`rank-${plugin.id}-${index}`}
-                  plugin={plugin}
-                  rank={index + 1}
-                  onInstall={handleInstall}
-                />
-              ))}
-            </div>
-          </section>
-
-          {/* Section 3: 精选推荐 */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-1">
-              <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
-                {t("category.editorsChoice")}
-              </h2>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-              {editorsChoiceSlice.map((plugin: MarketplacePlugin, index: number) => (
-                <PluginGridCard
-                  key={`editor-${plugin.id}-${index}`}
-                  plugin={plugin}
-                  onInstall={handleInstall}
-                />
-              ))}
-            </div>
-          </section>
-        </div>
+        <ArcadeMenuGrid
+          plugins={plugins}
+          title={categoryTitle}
+          subtitle={`共 ${plugins.length} 款扩展`}
+          onInstall={handleInstall}
+        />
       )}
     </div>
   );
