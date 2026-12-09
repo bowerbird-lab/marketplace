@@ -4,6 +4,11 @@
   "compatibility_date": "2026-10-18",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
+  "vars": {
+    "PLUGIN_REPO_INDEX_URL": "https://raw.githubusercontent.com/bowerbird-lab/plugins/repo/index.min.json",
+    "PLUGIN_RELEASE_BASE_URL": "https://github.com/bowerbird-lab/plugins/releases/download/plugins-latest",
+    "PLUGIN_CACHE_TTL": "300"
+  },
   "previews": {},
   "observability": {
     "enabled": true
