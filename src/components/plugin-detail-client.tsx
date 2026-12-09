@@ -5,16 +5,16 @@ import {
   Check,
   Star,
   ShieldCheck,
-  FileCode,
+  DocumentCode as FileCode,
   Layers,
   Sparkles,
-  ExternalLink,
+  Export as ExternalLink,
   Laptop,
   Copy,
-  CheckCheck,
+  TickCircle as CheckCheck,
   ArrowLeft,
-  Share2,
-} from "lucide-react";
+  Share as Share2,
+} from "reicon-react";
 import type { MarketplacePlugin } from "../data/plugins";
 import { isBuiltinMarketplacePlugin } from "../data/plugins";
 import { getPluginIcon } from "./plugin-icon";

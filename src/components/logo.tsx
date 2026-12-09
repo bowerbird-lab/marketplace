@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "reicon-react";
 
 export interface LogoProps {
   variant?: "hero" | "header" | "sidebar" | "footer" | "icon-only";

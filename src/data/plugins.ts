@@ -457,15 +457,48 @@ export const INITIAL_OFFICIAL_PLUGINS: MarketplacePlugin[] = [
 
 export const OFFICIAL_PLUGINS = INITIAL_OFFICIAL_PLUGINS;
 
+export interface PluginCategoryItem {
+  id: string;
+  name: string;
+  enName: string;
+  icon: string;
+  group: "all" | "kind" | "subCategory" | string;
+  count: number;
+}
+
 export const PLUGIN_CATEGORIES_CONFIG = [
-  { id: "all", name: "全部插件", enName: "All Plugins", icon: "LayoutGrid" },
-  { id: "preview", name: "预览插件", enName: "Preview Plugins", icon: "AppWindow" },
-  { id: "metadata", name: "元数据插件", enName: "Metadata Plugins", icon: "Sparkles" },
-  { id: "document", name: "文档与文本", enName: "Documents", icon: "FileText" },
-  { id: "media", name: "音视频媒体", enName: "Media & Audio", icon: "Music" },
-  { id: "code", name: "开发与代码", enName: "Dev & Code", icon: "Code" },
-  { id: "data", name: "数据与表格", enName: "Data & Tables", icon: "Table" },
+  { id: "all", name: "全部插件", enName: "All Plugins", icon: "Category2" },
+  { id: "preview", name: "预览扩展", enName: "Preview Plugins", icon: "Layers" },
+  { id: "metadata", name: "元数据透视", enName: "Metadata Plugins", icon: "Sparkles" },
+  { id: "action", name: "快捷动作", enName: "Actions", icon: "Flash" },
+  { id: "resolver", name: "链接解析", enName: "Resolvers", icon: "Link" },
+  { id: "document", name: "文档与文本", enName: "Documents", icon: "DocumentText" },
+  { id: "media", name: "音视频与图像", enName: "Media & Visual", icon: "Music" },
+  { id: "ai", name: "AI 创作", enName: "AI & Creative", icon: "WandSparkle" },
+  { id: "code", name: "开发与代码", enName: "Dev & Code", icon: "Code2" },
+  { id: "data", name: "数据与表格", enName: "Data & Tables", icon: "Database" },
 ] as const;
+
+export function buildFallbackCategories(plugins: MarketplacePlugin[]): PluginCategoryItem[] {
+  const counts = new Map<string, number>();
+  for (const p of plugins) {
+    const kind = (p.kind || "").toLowerCase();
+    const sub = (p.subCategory || "").toLowerCase();
+    if (kind) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+    if (sub) counts.set(sub, (counts.get(sub) ?? 0) + 1);
+  }
+  const items: PluginCategoryItem[] = [
+    { id: "all", name: "全部插件", enName: "All Plugins", icon: "Category2", group: "all", count: plugins.length },
+  ];
+  for (const cfg of PLUGIN_CATEGORIES_CONFIG) {
+    if (cfg.id === "all") continue;
+    const count = counts.get(cfg.id) ?? 0;
+    if (count === 0) continue;
+    const group = ["preview", "metadata", "action", "resolver"].includes(cfg.id) ? "kind" : "subCategory";
+    items.push({ id: cfg.id, name: cfg.name, enName: cfg.enName, icon: cfg.icon, group, count });
+  }
+  return items;
+}
 
 export function getAllPlugins(options?: { category?: string; catalog?: MarketplacePlugin[] }): MarketplacePlugin[] {
   const catalog = options?.catalog ?? mergeBuiltinPlugins(INITIAL_OFFICIAL_PLUGINS);
@@ -504,11 +537,14 @@ export function searchPlugins(query: string, category?: string, catalog?: Market
 
 export function usePluginsCatalog(): {
   plugins: MarketplacePlugin[];
+  categories: PluginCategoryItem[];
   loading: boolean;
   refresh: () => Promise<void>;
 } {
-  const [plugins, setPlugins] = React.useState<MarketplacePlugin[]>(
-    mergeBuiltinPlugins(INITIAL_OFFICIAL_PLUGINS)
+  const initialPlugins = React.useMemo(() => mergeBuiltinPlugins(INITIAL_OFFICIAL_PLUGINS), []);
+  const [plugins, setPlugins] = React.useState<MarketplacePlugin[]>(initialPlugins);
+  const [categories, setCategories] = React.useState<PluginCategoryItem[]>(() =>
+    buildFallbackCategories(initialPlugins)
   );
   const [loading, setLoading] = React.useState<boolean>(false);
 
@@ -517,7 +553,10 @@ export function usePluginsCatalog(): {
       setLoading(true);
       const res = await fetch("/api/plugins");
       if (res.ok) {
-        const data = (await res.json()) as { plugins: MarketplacePlugin[] };
+        const data = (await res.json()) as {
+          plugins: MarketplacePlugin[];
+          categories?: PluginCategoryItem[];
+        };
         if (Array.isArray(data.plugins) && data.plugins.length > 0) {
           const normalized = data.plugins.map((plugin) => {
             const fallback = INITIAL_OFFICIAL_PLUGINS.find((item) => item.id === plugin.id);
@@ -536,7 +575,13 @@ export function usePluginsCatalog(): {
               rating: plugin.rating ?? fallback?.rating ?? 0,
             };
           });
-          setPlugins(mergeBuiltinPlugins(normalized));
+          const merged = mergeBuiltinPlugins(normalized);
+          setPlugins(merged);
+          if (Array.isArray(data.categories) && data.categories.length > 0) {
+            setCategories(data.categories);
+          } else {
+            setCategories(buildFallbackCategories(merged));
+          }
         }
       }
     } catch {
@@ -550,5 +595,5 @@ export function usePluginsCatalog(): {
     void fetchPlugins();
   }, [fetchPlugins]);
 
-  return { plugins, loading, refresh: fetchPlugins };
+  return { plugins, categories, loading, refresh: fetchPlugins };
 }

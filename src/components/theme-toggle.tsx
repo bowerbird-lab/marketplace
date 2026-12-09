@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Monitor, Sun, Moon } from "lucide-react";
+import { Monitor, Sun, Moon } from "reicon-react";
 import { useTheme, type Theme } from "./theme-provider";
 import { useI18n } from "../lib/i18n";
 

@@ -1,36 +1,25 @@
 import * as React from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
-  AppWindow,
-  LayoutGrid,
+  Category2,
+  Layers,
   Search,
   Sparkles,
-  FileText,
-  Music,
-  Code2,
-  Table,
-  BookOpen,
+  Book2,
   Menu,
   X,
-  Download,
-} from "lucide-react";
+} from "reicon-react";
 import { Logo } from "./logo";
+import { getCategoryIcon } from "./plugin-icon";
+import { usePluginsCatalog } from "../data/plugins";
 import { useI18n } from "../lib/i18n";
 import { DesktopContext } from "../lib/desktop-context";
 
 const PRIMARY_NAV_CONFIG = [
-  { key: "sidebar.apps", to: "/", icon: LayoutGrid },
-  { key: "sidebar.preview", to: "/category/$name", params: { name: "preview" }, icon: AppWindow },
+  { key: "sidebar.apps", to: "/", icon: Category2 },
+  { key: "sidebar.preview", to: "/category/$name", params: { name: "preview" }, icon: Layers },
   { key: "sidebar.metadata", to: "/category/$name", params: { name: "metadata" }, icon: Sparkles },
-  { key: "sidebar.docs", to: "/docs", icon: BookOpen },
-] as const;
-
-const CATEGORIES_NAV_CONFIG = [
-  { key: "sidebar.all", to: "/category/$name", params: { name: "all" }, id: "all", icon: LayoutGrid },
-  { key: "sidebar.document", to: "/category/$name", params: { name: "document" }, id: "document", icon: FileText },
-  { key: "sidebar.media", to: "/category/$name", params: { name: "media" }, id: "media", icon: Music },
-  { key: "sidebar.code", to: "/category/$name", params: { name: "code" }, id: "code", icon: Code2 },
-  { key: "sidebar.data", to: "/category/$name", params: { name: "data" }, id: "data", icon: Table },
+  { key: "sidebar.docs", to: "/docs", icon: Book2 },
 ] as const;
 
 export function Sidebar() {
@@ -39,8 +28,13 @@ export function Sidebar() {
   const pathname = location.pathname;
   const [searchTerm, setSearchTerm] = React.useState("");
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { connected } = React.useContext(DesktopContext);
+  const { categories } = usePluginsCatalog();
+  const dynamicCategories = React.useMemo(
+    () => categories.filter((c) => c.group !== "kind"),
+    [categories]
+  );
 
   // Close drawer on route navigation
   React.useEffect(() => {
@@ -91,7 +85,7 @@ export function Sidebar() {
             to="/docs"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-hover active:scale-95 transition shadow-2xs"
           >
-            <BookOpen className="w-3.5 h-3.5" />
+            <Book2 className="w-3.5 h-3.5" />
             <span>{t("docs")}</span>
           </Link>
         </div>
@@ -124,13 +118,13 @@ export function Sidebar() {
 
             {/* Mobile Search Bar */}
             <form onSubmit={handleSearchSubmit} className="relative mt-4">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={t("sidebar.searchPlaceholder")}
-                className="w-full pl-8 pr-3 py-2 bg-card border border-input rounded-xl text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full pl-9 pr-3 py-2 bg-card border border-input rounded-2xl text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </form>
 
@@ -149,7 +143,7 @@ export function Sidebar() {
                     to={item.to}
                     params={"params" in item ? item.params : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-3 px-3 py-2 rounded-2xl text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-surface-active text-foreground font-semibold"
                         : "text-foreground hover:bg-secondary-hover/70"
@@ -166,30 +160,35 @@ export function Sidebar() {
             <div className="pt-4 mt-2 border-t border-border">
               <div className="flex items-center justify-between px-3 mb-2 text-[11px] font-semibold text-muted-foreground tracking-wider uppercase">
                 <span className="flex items-center gap-1.5">
-                  <LayoutGrid className="w-3 h-3 text-foreground" />
+                  <Category2 className="w-3 h-3 text-foreground" />
                   {t("sidebar.categoriesHeader")}
                 </span>
               </div>
 
               <nav className="space-y-1">
-                {CATEGORIES_NAV_CONFIG.map((cat) => {
-                  const Icon = cat.icon;
+                {dynamicCategories.map((cat) => {
+                  const Icon = getCategoryIcon(cat.icon);
                   const isActive = pathname === `/category/${cat.id}`;
-                  const label = t(cat.key);
+                  const label = locale === "zh" ? cat.name : cat.enName;
                   return (
                     <Link
-                      key={cat.key}
-                      to={cat.to}
-                      params={cat.params}
+                      key={cat.id}
+                      to="/category/$name"
+                      params={{ name: cat.id }}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-normal transition-colors ${
+                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-2xl text-[13px] font-normal transition-colors ${
                         isActive
                           ? "bg-surface-active text-foreground font-semibold"
                           : "text-foreground hover:bg-secondary-hover/70"
                       }`}
                     >
-                      <Icon className="w-4 h-4 text-foreground" />
-                      <span>{label}</span>
+                      <span className="flex items-center gap-3 min-w-0">
+                        <Icon className="w-4 h-4 text-foreground shrink-0" />
+                        <span className="truncate">{label}</span>
+                      </span>
+                      <span className="text-[10px] font-mono text-muted-foreground shrink-0">
+                        {cat.count}
+                      </span>
                     </Link>
                   );
                 })}
@@ -198,7 +197,7 @@ export function Sidebar() {
 
             {/* Connection Status */}
             <div className="mt-auto pt-6 space-y-2">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card border border-border text-xs text-muted-foreground">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-card border border-border text-xs text-muted-foreground">
                 <span className={`w-2 h-2 rounded-full ${connected ? "bg-emerald-500" : "bg-amber-500"}`} />
                 <span className="font-medium text-foreground">
                   {connected ? "Bowerbird 客户端已连接" : "客户端未运行 (使用协议唤起)"}
@@ -217,13 +216,13 @@ export function Sidebar() {
 
             {/* Search Input */}
             <form onSubmit={handleSearchSubmit} className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={t("sidebar.searchPlaceholder")}
-                className="w-full pl-8 pr-3 py-1.5 bg-card border border-input rounded-lg text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition"
+                className="w-full pl-9 pr-3 py-2 bg-card border border-input rounded-2xl text-xs text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition"
               />
             </form>
 
@@ -241,7 +240,7 @@ export function Sidebar() {
                     key={item.key}
                     to={item.to}
                     params={"params" in item ? item.params : undefined}
-                    className={`flex items-center gap-3 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-3 px-3 py-2 rounded-2xl text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-surface-active text-foreground font-semibold"
                         : "text-foreground hover:bg-secondary-hover/70"
@@ -256,31 +255,36 @@ export function Sidebar() {
 
             {/* Categories Navigation */}
             <div className="pt-2">
-              <div className="flex items-center justify-between px-3 mb-1 text-[11px] font-semibold text-muted-foreground tracking-wider uppercase">
+              <div className="flex items-center justify-between px-3 mb-1.5 text-[11px] font-semibold text-muted-foreground tracking-wider uppercase">
                 <span className="flex items-center gap-1.5">
-                  <LayoutGrid className="w-3 h-3 text-foreground" />
+                  <Category2 className="w-3 h-3 text-foreground" />
                   {t("sidebar.categoriesHeader")}
                 </span>
               </div>
 
-              <nav className="space-y-0.5">
-                {CATEGORIES_NAV_CONFIG.map((cat) => {
-                  const Icon = cat.icon;
+              <nav className="space-y-1">
+                {dynamicCategories.map((cat) => {
+                  const Icon = getCategoryIcon(cat.icon);
                   const isActive = pathname === `/category/${cat.id}`;
-                  const label = t(cat.key);
+                  const label = locale === "zh" ? cat.name : cat.enName;
                   return (
                     <Link
-                      key={cat.key}
-                      to={cat.to}
-                      params={cat.params}
-                      className={`flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] font-normal transition-colors ${
+                      key={cat.id}
+                      to="/category/$name"
+                      params={{ name: cat.id }}
+                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-2xl text-[13px] font-normal transition-colors ${
                         isActive
                           ? "bg-surface-active text-foreground font-semibold"
                           : "text-foreground hover:bg-secondary-hover/70"
                       }`}
                     >
-                      <Icon className="w-4 h-4 text-foreground" />
-                      <span>{label}</span>
+                      <span className="flex items-center gap-3 min-w-0">
+                        <Icon className="w-4 h-4 text-foreground shrink-0" />
+                        <span className="truncate">{label}</span>
+                      </span>
+                      <span className="text-[10px] font-mono text-muted-foreground shrink-0">
+                        {cat.count}
+                      </span>
                     </Link>
                   );
                 })}
@@ -290,7 +294,7 @@ export function Sidebar() {
 
           {/* Bottom Desktop Connection Status */}
           <div className="pt-4">
-            <div className="p-3 rounded-xl bg-card border border-border text-xs space-y-1">
+            <div className="p-3.5 rounded-2xl bg-card border border-border text-xs space-y-1">
               <div className="flex items-center gap-2">
                 <span className={`w-2 h-2 rounded-full ${connected ? "bg-emerald-500" : "bg-amber-500"}`} />
                 <span className="font-semibold text-foreground">

@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 import {
-  BookOpen,
+  Book2 as BookOpen,
   Code2,
-  Terminal,
-  FileJson,
+  TerminalSquare as Terminal,
+  DocumentCode as FileJson,
   Layers,
   Cpu,
-  Boxes,
-  CheckCircle2,
-  ExternalLink,
+  Box as Boxes,
+  TickCircle as CheckCircle2,
+  Export as ExternalLink,
   Sparkles,
-} from "lucide-react";
+} from "reicon-react";
 import { I18nContext } from "../lib/i18n";
 
 export const Route = createFileRoute("/docs")({

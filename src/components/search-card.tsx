@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { Star } from "lucide-react";
+import { Star } from "reicon-react";
 import type { MarketplacePlugin } from "../data/plugins";
 import { getPluginIcon } from "./plugin-icon";
 import { BuiltinBadge } from "./builtin-badge";

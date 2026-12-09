@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
-import { ChevronRight, BookOpen, Star } from "lucide-react";
+import { ChevronRight, Book2 } from "reicon-react";
 import { getAllPlugins, usePluginsCatalog, PLUGIN_CATEGORIES_CONFIG, type MarketplacePlugin } from "../data/plugins";
-import { getPluginIcon } from "../components/plugin-icon";
-import { BuiltinBadge } from "../components/builtin-badge";
-import { PluginActionButton } from "../components/plugin-action-button";
+import { PluginGridCard } from "../components/plugin-grid-card";
 import { DesktopContext } from "../lib/desktop-context";
 import { useI18n } from "../lib/i18n";
 
@@ -21,9 +19,14 @@ export function CategoryPage() {
   const decoded = decodeURIComponent(name || "all").trim();
   const lower = decoded.toLowerCase();
 
-  const categoryItem = PLUGIN_CATEGORIES_CONFIG.find(
-    (c) => c.id === lower || c.name.toLowerCase() === lower || c.enName.toLowerCase() === lower
-  );
+  const { plugins: catalog, categories } = usePluginsCatalog();
+  const categoryItem =
+    categories.find(
+      (c) => c.id.toLowerCase() === lower || c.name.toLowerCase() === lower || c.enName.toLowerCase() === lower
+    ) ??
+    PLUGIN_CATEGORIES_CONFIG.find(
+      (c) => c.id === lower || c.name.toLowerCase() === lower || c.enName.toLowerCase() === lower
+    );
 
   const categoryParam = lower === "all" || lower === "全部" ? undefined : categoryItem ? categoryItem.id : lower;
   const categoryTitle =
@@ -35,7 +38,6 @@ export function CategoryPage() {
         : categoryItem.enName
       : decoded;
 
-  const { plugins: catalog } = usePluginsCatalog();
   const plugins = React.useMemo(() => {
     return getAllPlugins({ category: categoryParam, catalog });
   }, [categoryParam, catalog]);
@@ -76,15 +78,15 @@ export function CategoryPage() {
 
         <Link
           to="/docs"
-          className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition cursor-pointer"
         >
-          <BookOpen className="w-3.5 h-3.5" />
+          <Book2 className="w-3.5 h-3.5" />
           <span>{t("docs")}</span>
         </Link>
       </div>
 
       {plugins.length === 0 ? (
-        <div className="text-center py-24 bg-card rounded-3xl border border-border shadow-xs space-y-3">
+        <div className="text-center py-24 bg-card rounded-[32px] border border-border shadow-xs space-y-3">
           <h3 className="text-lg font-bold text-foreground">
             {t("category.emptyTitle")}
           </h3>
@@ -93,171 +95,66 @@ export function CategoryPage() {
           </p>
         </div>
       ) : (
-        <div className="space-y-8 sm:space-y-12">
-          {/* Section 1: 精选 {categoryTitle} 插件 (4 cols x 2 rows) */}
-          <section className="space-y-3 sm:space-y-4">
+        <div className="space-y-10 sm:space-y-12">
+          {/* Section 1: 精选 {categoryTitle} 插件 */}
+          <section className="space-y-4">
             <div className="flex items-center gap-1">
               <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
                 {t("category.featured", { category: categoryTitle })}
               </h2>
-              <ChevronRight className="w-4 h-4 text-muted-foreground stroke-[2.5]" />
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-x-6 sm:gap-y-3.5">
-              {featuredSlice.map((plugin: MarketplacePlugin) => {
-                const Icon = getPluginIcon(plugin.iconName);
-                return (
-                  <div
-                    key={plugin.id}
-                    className="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-card/80 transition-colors group border border-transparent hover:border-border/60"
-                  >
-                    <Link
-                      to="/plugins/$pluginId"
-                      params={{ pluginId: plugin.id }}
-                      className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer"
-                    >
-                      <div className="w-12 h-12 rounded-[16px] bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover:scale-105 transition-transform">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-xs sm:text-sm font-semibold text-foreground truncate leading-tight group-hover:text-primary transition-colors">
-                            {plugin.name}
-                          </h3>
-                          <BuiltinBadge plugin={plugin} />
-                        </div>
-                        <p className="text-[11px] sm:text-xs text-muted-foreground truncate mt-0.5">
-                          {plugin.tagline || plugin.description}
-                        </p>
-                      </div>
-                    </Link>
-
-                    <div className="shrink-0">
-                      <PluginActionButton plugin={plugin} onInstall={handleInstall} />
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+              {featuredSlice.map((plugin: MarketplacePlugin, index: number) => (
+                <PluginGridCard
+                  key={plugin.id}
+                  plugin={plugin}
+                  highlight={index === 0}
+                  onInstall={handleInstall}
+                />
+              ))}
             </div>
           </section>
 
-          {/* Section 2: 热门排行 (5 columns) */}
+          {/* Section 2: 热门排行 */}
           <section className="space-y-4">
             <div className="flex items-center gap-1">
               <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
                 {t("category.topCharts")}
               </h2>
-              <ChevronRight className="w-4 h-4 text-muted-foreground stroke-[2.5]" />
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5">
-              {topRankSlice.map((plugin: MarketplacePlugin, index: number) => {
-                const Icon = getPluginIcon(plugin.iconName);
-                return (
-                  <div
-                    key={`rank-${plugin.id}-${index}`}
-                    className="bg-card rounded-2xl sm:rounded-[24px] border border-border shadow-xs hover:shadow-md transition-all p-3.5 sm:p-5 flex flex-col justify-between items-center text-center relative min-h-[210px] sm:min-h-[230px] group"
-                  >
-                    {/* Rank Number */}
-                    <span className="absolute top-3.5 left-4 text-sm font-black text-muted-foreground">
-                      {index + 1}
-                    </span>
-
-                    <Link
-                      to="/plugins/$pluginId"
-                      params={{ pluginId: plugin.id }}
-                      className="flex flex-col items-center w-full flex-1 justify-center mt-1 cursor-pointer"
-                    >
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover:scale-105 transition-transform mb-2.5">
-                        <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-foreground line-clamp-1 w-full px-1 group-hover:text-primary transition-colors">
-                        {plugin.name}
-                      </h4>
-                      <div className="mt-1">
-                        <BuiltinBadge plugin={plugin} />
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-muted-foreground line-clamp-1 mt-1 w-full px-1">
-                        {plugin.tagline || plugin.description}
-                      </p>
-                      <div className="flex items-center gap-1 text-[10px] text-muted-foreground mt-1">
-                        {plugin.rating > 0 && (
-                          <>
-                            <Star className="w-3 h-3 fill-[#FF9500] text-[#FF9500]" />
-                            <span>{plugin.rating}</span>
-                            <span>•</span>
-                          </>
-                        )}
-                        <span>{plugin.downloadsCount} 次</span>
-                      </div>
-                    </Link>
-
-                    {/* Bottom Action */}
-                    <div className="mt-2 w-full flex justify-center">
-                      <PluginActionButton plugin={plugin} onInstall={handleInstall} />
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+              {topRankSlice.map((plugin: MarketplacePlugin, index: number) => (
+                <PluginGridCard
+                  key={`rank-${plugin.id}-${index}`}
+                  plugin={plugin}
+                  rank={index + 1}
+                  onInstall={handleInstall}
+                />
+              ))}
             </div>
           </section>
 
-          {/* Section 3: 精选推荐 (5 columns) */}
+          {/* Section 3: 精选推荐 */}
           <section className="space-y-4">
             <div className="flex items-center gap-1">
               <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
                 {t("category.editorsChoice")}
               </h2>
-              <ChevronRight className="w-4 h-4 text-muted-foreground stroke-[2.5]" />
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5">
-              {editorsChoiceSlice.map((plugin: MarketplacePlugin, index: number) => {
-                const Icon = getPluginIcon(plugin.iconName);
-                return (
-                  <div
-                    key={`editor-${plugin.id}-${index}`}
-                    className="bg-card rounded-2xl sm:rounded-[24px] border border-border shadow-xs hover:shadow-md transition-all p-3.5 sm:p-5 flex flex-col justify-between items-center text-center relative min-h-[210px] sm:min-h-[230px] group"
-                  >
-                    <span className="absolute top-3.5 left-4 text-sm font-black text-muted-foreground">
-                      {index + 1}
-                    </span>
-
-                    <Link
-                      to="/plugins/$pluginId"
-                      params={{ pluginId: plugin.id }}
-                      className="flex flex-col items-center w-full flex-1 justify-center mt-1 cursor-pointer"
-                    >
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 group-hover:scale-105 transition-transform mb-2.5">
-                        <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-foreground line-clamp-1 w-full px-1 group-hover:text-primary transition-colors">
-                        {plugin.name}
-                      </h4>
-                      <div className="mt-1">
-                        <BuiltinBadge plugin={plugin} />
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-muted-foreground line-clamp-1 mt-1 w-full px-1">
-                        {plugin.tagline || plugin.description}
-                      </p>
-                      <div className="flex items-center gap-1 text-[10px] text-muted-foreground mt-1">
-                        {plugin.rating > 0 && (
-                          <>
-                            <Star className="w-3 h-3 fill-[#FF9500] text-[#FF9500]" />
-                            <span>{plugin.rating}</span>
-                            <span>•</span>
-                          </>
-                        )}
-                        <span>{plugin.downloadsCount} 次</span>
-                      </div>
-                    </Link>
-
-                    <div className="mt-2 w-full flex justify-center">
-                      <PluginActionButton plugin={plugin} onInstall={handleInstall} />
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+              {editorsChoiceSlice.map((plugin: MarketplacePlugin, index: number) => (
+                <PluginGridCard
+                  key={`editor-${plugin.id}-${index}`}
+                  plugin={plugin}
+                  onInstall={handleInstall}
+                />
+              ))}
             </div>
           </section>
         </div>

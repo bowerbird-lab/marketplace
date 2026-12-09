@@ -15,7 +15,7 @@ export function HeroFeaturedCard({ plugin, tag }: Props) {
     <Link
       to="/plugins/$pluginId"
       params={{ pluginId: plugin.id }}
-      className="group relative flex-1 min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 border border-border/80 flex flex-col justify-end isolate [transform:translateZ(0)] cursor-pointer"
+      className="group relative flex-1 min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] rounded-[28px] sm:rounded-[34px] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 border border-border/80 flex flex-col justify-end isolate [transform:translateZ(0)] cursor-pointer"
       style={{
         WebkitMaskImage: "-webkit-radial-gradient(white, black)",
       }}

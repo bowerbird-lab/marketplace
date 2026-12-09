@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
-import { ChevronRight, Sparkles, BookOpen } from "lucide-react";
+import { ChevronRight, Sparkles, Book2 } from "reicon-react";
 import { getAllPlugins, usePluginsCatalog, type MarketplacePlugin } from "../data/plugins";
 import { HeroFeaturedCard } from "../components/hero-featured-card";
 import { getPluginIcon } from "../components/plugin-icon";
@@ -111,9 +111,9 @@ export function AppsPage() {
           </div>
           <Link
             to="/docs"
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition cursor-pointer"
           >
-            <BookOpen className="w-3.5 h-3.5" />
+            <Book2 className="w-3.5 h-3.5" />
             <span>{t("docs")}</span>
           </Link>
         </div>
@@ -137,7 +137,7 @@ export function AppsPage() {
             to="/docs"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-hover active:scale-[0.98] transition-all shadow-xs"
           >
-            <BookOpen className="w-4 h-4" />
+            <Book2 className="w-4 h-4" />
             <span>{t("apps.recommendFirst")}</span>
           </Link>
         </div>
@@ -153,7 +153,7 @@ export function AppsPage() {
 
             {/* Right Narrow: Preview Plugins List (5 cols) */}
             {previewList.length > 0 && (
-            <div className="lg:col-span-5 bg-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-border flex flex-col justify-between shadow-xs">
+            <div className="lg:col-span-5 bg-card rounded-[28px] sm:rounded-[34px] p-5 sm:p-6 border border-border flex flex-col justify-between shadow-xs">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div>
@@ -230,7 +230,7 @@ export function AppsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Left Narrow: Metadata Plugins List (5 cols) */}
             {metadataList.length > 0 && (
-            <div className="lg:col-span-5 bg-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-border flex flex-col justify-between order-2 lg:order-1 shadow-xs">
+            <div className="lg:col-span-5 bg-card rounded-[28px] sm:rounded-[34px] p-5 sm:p-6 border border-border flex flex-col justify-between order-2 lg:order-1 shadow-xs">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div>
@@ -321,7 +321,7 @@ export function AppsPage() {
 
             {/* Right Narrow: Dev & Data Plugins List (5 cols) */}
             {devDataList.length > 0 && (
-            <div className="lg:col-span-5 bg-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-border flex flex-col justify-between shadow-xs">
+            <div className="lg:col-span-5 bg-card rounded-[28px] sm:rounded-[34px] p-5 sm:p-6 border border-border flex flex-col justify-between shadow-xs">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div>

@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import * as React from "react";
-import { Sparkles, Search as SearchIcon, X, BookOpen } from "lucide-react";
+import { Sparkles, Search as SearchIcon, X, Book2 as BookOpen } from "reicon-react";
 import { searchPlugins, usePluginsCatalog } from "../data/plugins";
 import { SearchCard } from "../components/search-card";
 import { useI18n } from "../lib/i18n";

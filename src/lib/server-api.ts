@@ -38,9 +38,19 @@ export interface PluginIndexItem {
   updatedAt?: string;
 }
 
+export interface PluginCategoryItem {
+  id: string;
+  name: string;
+  enName: string;
+  icon: string;
+  group: "all" | "kind" | "subCategory" | string;
+  count: number;
+}
+
 export interface PluginRegistryIndex {
   schemaVersion: number;
   generatedAt: string;
+  categories?: PluginCategoryItem[];
   plugins: PluginIndexItem[];
 }
 
@@ -181,14 +191,21 @@ export async function handlePluginApiRequest(
       };
     });
 
-    return new Response(JSON.stringify({ plugins, generatedAt: registry.generatedAt }), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=86400",
-        ...corsHeaders,
-      },
-    });
+    return new Response(
+      JSON.stringify({
+        plugins,
+        categories: registry.categories ?? [],
+        generatedAt: registry.generatedAt,
+      }),
+      {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=86400",
+          ...corsHeaders,
+        },
+      }
+    );
   }
 
   // 2. POST /api/plugins/check-updates - Batch update check for desktop app

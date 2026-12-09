@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "reicon-react";
 import { isBuiltinMarketplacePlugin } from "../data/plugins";
 import { useI18n } from "../lib/i18n";
 

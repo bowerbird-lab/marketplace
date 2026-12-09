@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, Sparkles } from "reicon-react";
 import { usePluginsCatalog, getAllPlugins } from "../data/plugins";
 import { PluginDetailClient } from "../components/plugin-detail-client";
 

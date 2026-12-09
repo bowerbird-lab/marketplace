@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Check, Download, ShieldCheck } from "lucide-react";
+import { Check, Download, ShieldCheck } from "reicon-react";
 import type { MarketplacePlugin } from "../data/plugins";
 import { isBuiltinMarketplacePlugin } from "../data/plugins";
 import { DesktopContext } from "../lib/desktop-context";

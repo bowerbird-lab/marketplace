@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useI18n, type Locale } from "../lib/i18n";
-import { Globe, Check, ChevronUp } from "lucide-react";
+import { Globe, Check, ChevronUp } from "reicon-react";
 
 interface LanguageSwitcherProps {
   className?: string;
