@@ -292,17 +292,22 @@ export function Sidebar() {
             </div>
           </div>
 
-          {/* Bottom Desktop Connection Status */}
-          <div className="pt-4">
-            <div className="p-3.5 rounded-2xl bg-card border border-border text-xs space-y-1">
-              <div className="flex items-center gap-2">
-                <span className={`w-2 h-2 rounded-full ${connected ? "bg-emerald-500" : "bg-amber-500"}`} />
-                <span className="font-semibold text-foreground">
-                  {connected ? "Bowerbird 已连接" : "Bowerbird 客户端离线"}
+          {/* Bottom Desktop Connection Status + Peeking Mascot */}
+          <div className="pt-8 relative">
+            <img
+              src="/mascot/mascot-peek.png"
+              alt="Bowerbird Companion"
+              className="w-16 h-16 object-contain absolute -top-2 right-3 z-10 pointer-events-none select-none animate-mascot-wiggle drop-shadow-sm"
+            />
+            <div className="p-3.5 rounded-3xl bg-card border-2 border-border text-xs space-y-1 relative z-0">
+              <div className="flex items-center gap-2 pr-12">
+                <span className={`w-2.5 h-2.5 rounded-full ${connected ? "bg-emerald-500 animate-pulse" : "bg-amber-400"}`} />
+                <span className="font-bold text-foreground">
+                  {connected ? "Bowerbird 已连接" : "客户端离线"}
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground leading-snug">
-                {connected ? "已启用一键安装与实时状态同步" : "启动桌面应用可启用一键安装"}
+                {connected ? "已启用一键安装与实时同步" : "启动桌面应用可启用一键安装"}
               </p>
             </div>
           </div>

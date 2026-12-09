@@ -42,43 +42,43 @@
 
 :root,
 .dark {
-  /* Primary brand colors (White theme in dark mode) */
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --primary-hover: #e4e4e7;
+  /* Primary brand colors (Electric Bowerbird Green in dark mode) */
+  --primary: #4ade80;
+  --primary-foreground: #052e16;
+  --primary-hover: #86efac;
 
   /* Secondary surface colors */
-  --secondary: #18181b;
-  --secondary-foreground: #f4f4f5;
-  --secondary-hover: #27272a;
+  --secondary: #12261a;
+  --secondary-foreground: #ecfdf5;
+  --secondary-hover: #1a3725;
 
-  /* Page canvas & typography (Default Dark) */
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  /* Page canvas & typography (Default Dark Forest Arcade) */
+  --background: #07120b;
+  --foreground: #ecfdf5;
 
   /* Muted backgrounds and secondary text */
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
+  --muted: #112418;
+  --muted-foreground: #86b397;
 
   /* Surfaces & Containers */
-  --surface: #141417;
-  --surface-card: #111113;
-  --surface-active: #27272a;
+  --surface: #12271a;
+  --surface-card: #0e1e14;
+  --surface-active: #1c3d28;
 
   /* Borders & Inputs */
-  --border: #27272a;
-  --border-subtle: #1e1e22;
-  --input-border: #3f3f46;
-  --ring: #ffffff;
+  --border: #1e422b;
+  --border-subtle: #152e1e;
+  --input-border: #2a593b;
+  --ring: #4ade80;
 
   /* Cards */
-  --card: #111113;
-  --card-foreground: #f4f4f5;
+  --card: #0e1f15;
+  --card-foreground: #ecfdf5;
 
   /* Skeleton Loading Colors in dark mode */
-  --skeleton: #27272a;
-  --skeleton-muted: #1c1c20;
-  --skeleton-highlight: #3f3f46;
+  --skeleton: #173321;
+  --skeleton-muted: #112619;
+  --skeleton-highlight: #244f34;
 
   color-scheme: dark;
   font-family:
@@ -86,43 +86,43 @@
 }
 
 .light {
-  /* Primary brand colors (Black theme in light mode) */
-  --primary: #000000;
+  /* Primary brand colors (Vibrant Bowerbird Emerald Green in light mode) */
+  --primary: #16a34a;
   --primary-foreground: #ffffff;
-  --primary-hover: #27272a;
+  --primary-hover: #15803d;
 
   /* Secondary surface colors */
-  --secondary: #f5f5f7;
-  --secondary-foreground: #111827;
-  --secondary-hover: #eaeaea;
+  --secondary: #e7f6e2;
+  --secondary-foreground: #0f2918;
+  --secondary-hover: #d6efc9;
 
-  /* Page canvas & typography (Light mode) */
-  --background: #ffffff;
-  --foreground: #111827;
+  /* Page canvas & typography (Fresh Mint-Cream Arcade Canvas) */
+  --background: #f3faf0;
+  --foreground: #0f2918;
 
   /* Muted backgrounds and secondary text */
-  --muted: #f5f5f7;
-  --muted-foreground: #86868b;
+  --muted: #e5f3df;
+  --muted-foreground: #4c7358;
 
   /* Surfaces & Containers */
-  --surface: #f5f5f7;
-  --surface-card: #f9fafb;
-  --surface-active: #e5e5ea;
+  --surface: #e4f6dc;
+  --surface-card: #ffffff;
+  --surface-active: #c8f0b8;
 
   /* Borders & Inputs */
-  --border: #e5e5ea;
-  --border-subtle: #f0f0f5;
-  --input-border: #d2d2d7;
-  --ring: #000000;
+  --border: #c5e3ba;
+  --border-subtle: #dcf0d4;
+  --input-border: #aad49b;
+  --ring: #16a34a;
 
   /* Cards */
   --card: #ffffff;
-  --card-foreground: #111827;
+  --card-foreground: #0f2918;
 
   /* Skeleton Loading Colors */
-  --skeleton: #e2e4e9;
-  --skeleton-muted: #f1f2f6;
-  --skeleton-highlight: #d0d3dc;
+  --skeleton: #dcf0d4;
+  --skeleton-muted: #eef8ea;
+  --skeleton-highlight: #c5e3ba;
 
   color-scheme: light;
 }
@@ -151,6 +151,99 @@ body {
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@keyframes mascot-wiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2.5deg) scale(1.04);
+  }
+}
+
+@keyframes pop-spring {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-mascot-float {
+  animation: mascot-float 3.6s ease-in-out infinite;
+}
+
+.animate-mascot-wiggle {
+  animation: mascot-wiggle 2.8s ease-in-out infinite;
+}
+
+.spring-hover {
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.spring-hover:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.spring-hover:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.arcade-btn {
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+  box-shadow: 0 3px 0 0 rgba(22, 163, 74, 0.28);
+}
+
+.arcade-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 0 0 rgba(22, 163, 74, 0.36);
+}
+
+.arcade-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 rgba(22, 163, 74, 0.28);
+}
+
+.bg-arcade-checker {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.08) 75%);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    0 14px,
+    14px -14px,
+    -14px 0;
+}
+
+.bg-halftone-green {
+  background-image: radial-gradient(rgba(34, 197, 94, 0.14) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
 }
 
 @layer utilities {

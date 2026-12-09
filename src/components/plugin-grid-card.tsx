@@ -33,21 +33,21 @@ export function PluginGridCard({ plugin, rank, highlight = false, onInstall }: P
   return (
     <div className="pt-6 h-full">
       <div
-        className={`relative h-full bg-card rounded-[28px] px-5 pt-10 pb-5 border transition-all duration-200 flex flex-col justify-between group ${
+        className={`relative h-full spring-hover bg-card rounded-[30px] px-5 pt-10 pb-5 border-2 flex flex-col justify-between group ${
           highlight
-            ? "border-foreground/30 shadow-md"
-            : "border-border/80 hover:border-foreground/30 hover:shadow-lg"
+            ? "border-primary/60 shadow-md"
+            : "border-border/80 hover:border-primary/60 hover:shadow-xl"
         }`}
       >
         {/* Floating Top-Left Icon Badge */}
         <Link
           to="/plugins/$pluginId"
           params={{ pluginId: plugin.id }}
-          className="absolute -top-6 left-5 w-14 h-14 rounded-full bg-surface text-primary flex items-center justify-center border border-border/80 ring-4 ring-background shadow-sm group-hover:scale-105 transition-transform cursor-pointer"
+          className="absolute -top-6 left-5 w-14 h-14 rounded-full bg-surface text-primary flex items-center justify-center border-2 border-primary/30 ring-4 ring-background shadow-sm group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300 cursor-pointer"
         >
           <Icon className="w-6 h-6" />
           {typeof rank === "number" && (
-            <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-foreground text-background text-[10px] font-bold flex items-center justify-center ring-2 ring-card">
+            <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[10px] font-extrabold flex items-center justify-center ring-2 ring-card">
               {rank}
             </span>
           )}

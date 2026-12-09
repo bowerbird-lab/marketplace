@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
-import { ChevronRight, Sparkles, Book2 } from "reicon-react";
+import { ChevronRight, Book2 } from "reicon-react";
 import { getAllPlugins, usePluginsCatalog, type MarketplacePlugin } from "../data/plugins";
 import { HeroFeaturedCard } from "../components/hero-featured-card";
-import { getPluginIcon } from "../components/plugin-icon";
+import { getCategoryIcon, getPluginIcon } from "../components/plugin-icon";
 import { BuiltinBadge } from "../components/builtin-badge";
 import { PluginActionButton } from "../components/plugin-action-button";
 import { DesktopContext } from "../lib/desktop-context";
@@ -27,7 +27,7 @@ function formatLocalizedDate(date: Date, locale: string): string {
 
 export function AppsPage() {
   const { t, locale } = useI18n();
-  const { plugins: catalogPlugins } = usePluginsCatalog();
+  const { plugins: catalogPlugins, categories } = usePluginsCatalog();
   const { installedPlugins, installViaAPI, installViaProtocol } =
     React.useContext(DesktopContext);
 
@@ -95,36 +95,70 @@ export function AppsPage() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 w-full space-y-8 sm:space-y-10 lg:space-y-12 bg-background text-foreground transition-colors duration-200">
-      {/* Header */}
-      <div className="border-b border-border pb-4">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          {dateString}
-        </p>
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-1">
-          <div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-              {t("apps.title")}
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              {t("apps.subtitle")}
-            </p>
+      {/* Header + Quick Category Stage Bar */}
+      <div className="bg-card rounded-[32px] border-2 border-border p-5 sm:p-7 bg-halftone-green relative overflow-hidden shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 relative z-10">
+          <div className="flex items-center gap-4 min-w-0">
+            <img
+              src="/mascot/mascot-sparkle.png"
+              alt="Bowerbird Mascot"
+              className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0 animate-mascot-wiggle drop-shadow-md select-none"
+            />
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold tracking-widest text-primary uppercase">
+                {dateString}
+              </p>
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-foreground tracking-tight mt-0.5">
+                {t("apps.title")}
+              </h1>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                {t("apps.subtitle")}
+              </p>
+            </div>
           </div>
+
           <Link
             to="/docs"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-xs font-semibold hover:opacity-90 transition cursor-pointer"
+            className="arcade-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-extrabold cursor-pointer"
           >
             <Book2 className="w-3.5 h-3.5" />
             <span>{t("docs")}</span>
           </Link>
         </div>
+
+        {/* Dynamic Category Stage Pills */}
+        {categories.length > 0 && (
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-5 mt-5 border-t border-border/60 relative z-10">
+            {categories.map((cat) => {
+              const CatIcon = getCategoryIcon(cat.icon);
+              const label = locale === "zh" ? cat.name : cat.enName;
+              return (
+                <Link
+                  key={cat.id}
+                  to="/category/$name"
+                  params={{ name: cat.id }}
+                  className="spring-hover shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-background/90 hover:bg-primary hover:text-primary-foreground border border-border text-xs font-bold text-foreground shadow-2xs cursor-pointer"
+                >
+                  <CatIcon className="w-3.5 h-3.5" />
+                  <span>{label}</span>
+                  <span className="text-[10px] font-mono opacity-75">
+                    {cat.count}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Empty State */}
       {allPlugins.length === 0 ? (
-        <div className="bg-card rounded-3xl p-10 md:p-14 border border-border text-center space-y-6 shadow-xs">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-secondary flex items-center justify-center text-foreground">
-            <Sparkles className="w-8 h-8 animate-pulse" />
-          </div>
+        <div className="bg-card rounded-[34px] p-10 md:p-14 border-2 border-border text-center space-y-6 shadow-xs">
+          <img
+            src="/mascot/mascot-peek.png"
+            alt="Bowerbird Mascot"
+            className="w-24 h-24 mx-auto object-contain animate-mascot-float drop-shadow-md"
+          />
           <div className="space-y-2 max-w-lg mx-auto">
             <h2 className="text-2xl font-extrabold text-foreground">
               {t("apps.emptyTitle")}
@@ -147,7 +181,11 @@ export function AppsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {heroPlugin && (
               <div className={`flex flex-col ${previewList.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
-                <HeroFeaturedCard plugin={heroPlugin} tag={t("apps.heroTag1")} />
+                <HeroFeaturedCard
+                  plugin={heroPlugin}
+                  tag={t("apps.heroTag1")}
+                  mascotSrc="/mascot/mascot-jump.png"
+                />
               </div>
             )}
 
@@ -304,7 +342,11 @@ export function AppsPage() {
             {/* Right Wide: Featured Spotlight Card 2 (7 cols) */}
             {secondHeroPlugin && (
               <div className={`flex flex-col order-1 lg:order-2 ${metadataList.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
-                <HeroFeaturedCard plugin={secondHeroPlugin} tag={t("apps.heroTag2")} />
+                <HeroFeaturedCard
+                  plugin={secondHeroPlugin}
+                  tag={t("apps.heroTag2")}
+                  mascotSrc="/mascot/mascot-sparkle.png"
+                />
               </div>
             )}
           </div>
@@ -315,7 +357,11 @@ export function AppsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {thirdHeroPlugin && (
               <div className={`flex flex-col ${devDataList.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
-                <HeroFeaturedCard plugin={thirdHeroPlugin} tag={t("apps.heroTag3")} />
+                <HeroFeaturedCard
+                  plugin={thirdHeroPlugin}
+                  tag={t("apps.heroTag3")}
+                  mascotSrc="/mascot/mascot-rocket.png"
+                />
               </div>
             )}
 

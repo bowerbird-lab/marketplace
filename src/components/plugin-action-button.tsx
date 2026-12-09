@@ -55,7 +55,7 @@ export function PluginActionButton({ plugin, onInstall }: Props) {
       type="button"
       onClick={handleClick}
       disabled={isInstalling}
-      className="px-3 py-1 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground border border-border text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
+      className="arcade-btn px-3.5 py-1.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-extrabold cursor-pointer flex items-center gap-1"
     >
       <Download className="w-3 h-3" />
       <span>{isInstalling ? "安装中" : "安装"}</span>
