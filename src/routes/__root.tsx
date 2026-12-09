@@ -10,7 +10,6 @@ import appCss from "../styles/app.css?url";
 import { I18nContext, LOCALE_STORAGE_KEY, MESSAGES, type Locale } from "../lib/i18n";
 import { DesktopProvider } from "../lib/desktop-context";
 import { ThemeProvider } from "../components/theme-provider";
-import { Sidebar } from "../components/sidebar";
 import { Footer } from "../components/footer";
 
 export const Route = createRootRoute({
@@ -72,12 +71,9 @@ function RootComponent() {
           <I18nContext.Provider value={{ locale, setLocale, t }}>
             <DesktopProvider>
               <div className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-200">
-                <div className="flex flex-col md:flex-row flex-1 w-full">
-                  <Sidebar />
-                  <main className="flex-1 min-w-0 bg-background">
-                    <Outlet />
-                  </main>
-                </div>
+                <main className="flex-1 min-w-0 bg-background">
+                  <Outlet />
+                </main>
                 <Footer />
               </div>
               <ScrollRestoration />

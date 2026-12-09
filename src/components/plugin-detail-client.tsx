@@ -21,6 +21,7 @@ import { getPluginIcon } from "./plugin-icon";
 import { BuiltinBadge } from "./builtin-badge";
 import { DesktopContext } from "../lib/desktop-context";
 import { useI18n } from "../lib/i18n";
+import { BottomRightCategoryDock } from "./bottom-right-category-dock";
 
 interface Props {
   plugin: MarketplacePlugin;
@@ -84,7 +85,7 @@ export function PluginDetailClient({ plugin, otherPlugins = [] }: Props) {
 
         {/* Cover Banner (16:9 WebP) */}
         {plugin.coverUrl && (
-          <div className="rounded-[30px] overflow-hidden border-2 border-border shadow-md aspect-[16/9] max-h-[360px] w-full bg-surface">
+          <div className="rounded-[32px] overflow-hidden comic-card aspect-[16/9] max-h-[380px] w-full bg-surface relative">
             <img
               src={plugin.coverUrl}
               alt={`${plugin.name} cover`}
@@ -356,6 +357,7 @@ export function PluginDetailClient({ plugin, otherPlugins = [] }: Props) {
           </section>
         )}
       </div>
+      <BottomRightCategoryDock activeCategory={plugin.category} />
     </div>
   );
 }
