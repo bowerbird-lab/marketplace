@@ -64,6 +64,22 @@ export function PluginGridCard({ plugin, rank, highlight = false, onInstall }: P
           </span>
         </div>
 
+        {/* Optional 16:9 Cover Thumbnail */}
+        {plugin.coverUrl && (
+          <Link
+            to="/plugins/$pluginId"
+            params={{ pluginId: plugin.id }}
+            className="block rounded-2xl overflow-hidden aspect-[16/9] mb-3 border border-border/60 bg-surface cursor-pointer"
+          >
+            <img
+              src={plugin.coverUrl}
+              alt={`${plugin.name} cover`}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </Link>
+        )}
+
         {/* Title & Subtitle */}
         <Link
           to="/plugins/$pluginId"

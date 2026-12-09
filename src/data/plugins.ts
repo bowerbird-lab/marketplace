@@ -23,6 +23,8 @@ export interface MarketplacePlugin extends PluginManifest {
   downloadsCount: number;
   rating: number;
   assetFileName?: string;
+  cover?: string;
+  coverUrl?: string;
   updatedAt?: string;
   tagline?: string;
   /** Bundled with the desktop app; shown in the store with a special marker. */

@@ -25,16 +25,22 @@ export function HeroFeaturedCard({
         WebkitMaskImage: "-webkit-radial-gradient(white, black)",
       }}
     >
-      {/* Arcade Checkerboard & Halftone Layer */}
-      <div className="absolute inset-0 bg-arcade-checker pointer-events-none opacity-80" aria-hidden="true" />
+      {/* Cover Image or Clean Green Gradient Backdrop (No Checkerboard) */}
+      {plugin.coverUrl ? (
+        <img
+          src={plugin.coverUrl}
+          alt={plugin.name}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none group-hover:scale-105 transition-transform duration-500"
+          loading="eager"
+        />
+      ) : (
+        <div
+          className="hidden sm:block absolute top-8 -right-10 w-64 h-12 bg-lime-300/20 -rotate-12 border-y border-white/25 pointer-events-none"
+          aria-hidden="true"
+        />
+      )}
       <div
-        className="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-lime-300/25 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500"
-        aria-hidden="true"
-      />
-
-      {/* Tilted Comic Accent Strip (Green Game Pop) */}
-      <div
-        className="hidden sm:block absolute top-8 -right-10 w-64 h-12 bg-lime-300/20 -rotate-12 border-y border-white/25 pointer-events-none"
+        className="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-lime-300/20 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500"
         aria-hidden="true"
       />
 

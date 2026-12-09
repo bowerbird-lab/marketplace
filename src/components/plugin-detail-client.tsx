@@ -82,6 +82,18 @@ export function PluginDetailClient({ plugin, otherPlugins = [] }: Props) {
           </Link>
         </div>
 
+        {/* Cover Banner (16:9 WebP) */}
+        {plugin.coverUrl && (
+          <div className="rounded-[30px] overflow-hidden border-2 border-border shadow-md aspect-[16/9] max-h-[360px] w-full bg-surface">
+            <img
+              src={plugin.coverUrl}
+              alt={`${plugin.name} cover`}
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
+          </div>
+        )}
+
         {/* Hero Header Section */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-border">
           <div className="flex items-start sm:items-center gap-5 min-w-0">

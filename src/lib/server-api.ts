@@ -33,6 +33,8 @@ export interface PluginIndexItem {
   longDescription?: string;
   changelog?: Array<{ version: string; date: string; notes: string[] }>;
   assetFileName?: string;
+  cover?: string;
+  coverUrl?: string;
   manifestUrl?: string;
   downloadUrl?: string;
   updatedAt?: string;
@@ -87,6 +89,22 @@ export function getDirectDownloadUrl(
     return `${effectiveReleaseBase.replace(/\/$/, "")}/${assetName}`;
   }
   return `${origin || ""}/api/plugins/${plugin.id}/download`;
+}
+
+export function getPluginCoverUrl(
+  plugin: PluginIndexItem,
+  indexUrl?: string,
+  origin?: string
+): string | undefined {
+  if (!plugin.cover) return undefined;
+  if (plugin.cover.startsWith("http://") || plugin.cover.startsWith("https://")) {
+    return plugin.cover;
+  }
+  const cleanCover = plugin.cover.replace(/^\.?\//, "");
+  if (indexUrl && indexUrl.startsWith("http")) {
+    return indexUrl.replace(/\/index\.min\.json$/, `/repo/${plugin.id}/${cleanCover}`);
+  }
+  return `${origin || ""}/api/plugins/${plugin.id}/${cleanCover}`;
 }
 
 export async function fetchPluginRegistry(env?: Record<string, string | undefined>): Promise<PluginRegistryIndex> {
@@ -186,6 +204,7 @@ export async function handlePluginApiRequest(
       return {
         ...p,
         builtin,
+        coverUrl: getPluginCoverUrl(p, indexUrl, origin),
         manifestUrl: `${origin}/api/plugins/${p.id}/manifest.json`,
         downloadUrl: builtin ? "" : getDirectDownloadUrl(p, releaseBaseUrl, origin),
       };
